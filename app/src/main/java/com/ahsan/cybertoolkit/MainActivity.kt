@@ -25,6 +25,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.*
+import javax.net.ssl.HttpsURLConnection
 import java.io.BufferedInputStream
 import java.security.MessageDigest
 import java.util.Locale
