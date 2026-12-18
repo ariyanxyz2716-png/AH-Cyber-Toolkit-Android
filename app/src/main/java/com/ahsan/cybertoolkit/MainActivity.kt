@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -58,7 +59,7 @@ fun CyberApp() {
                 Text("AH CYBER TOOLKIT", color = Green, fontWeight = FontWeight.ExtraBold, letterSpacing = 2.sp)
                 Text("ANDROID EDITION  •  v1.0", color = Muted, fontSize = 10.sp)
             }
-            Row(Modifier.fillMaxWidth().height(48.dp).verticalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
+            Row(Modifier.fillMaxWidth().height(48.dp).horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
                 pages.forEach { item ->
                     Text(item, color = if (page == item) Green else Muted,
                         modifier = Modifier.clickable { page = item }.padding(10.dp), fontSize = 12.sp,
@@ -183,10 +184,11 @@ fun UrlScreen() {
 fun HashScreen() {
     val context = LocalContext.current
     var result by remember { mutableStateOf("") }
+    val scope = rememberCoroutineScope()
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri != null) {
             result = "Reading file..."
-            kotlinx.coroutines.MainScope().launch {
+            scope.launch {
                 result = withContext(Dispatchers.IO) {
                     try {
                         val md = MessageDigest.getInstance("SHA-256")
@@ -351,7 +353,7 @@ fun LogScreen() {
             val lines = logs.lines()
             val failed = lines.count { it.contains("failed", true) || it.contains("denied", true) || it.contains("invalid password", true) }
             val errors = lines.count { it.contains("error", true) || it.contains("exception", true) }
-            val ips = Regex("""\b(?:\d{1,3}\.){3}\d{1,3}\b""").findAll(logs).map { it.value }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(10)
+            val ips = Regex("""\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\b""").findAll(logs).map { it.value }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.take(10)
             result = "Lines: ${lines.size}\nPossible failed/denied events: $failed\nError/exception lines: $errors\n\nMost repeated IPv4 strings:\n" +
                 ips.joinToString("\n") { "${it.key}: ${it.value}" }.ifBlank { "No IPv4 addresses found." } +
                 "\n\nThis is a simple keyword counter, not a forensic verdict."
