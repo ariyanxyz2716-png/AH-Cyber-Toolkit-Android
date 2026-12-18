@@ -1,4 +1,8 @@
-# AH Cyber Toolkit — Android Native v1.0
+# AH Cyber Toolkit — Android Native v1.0.1
+
+> Current release: **v1.0.1** (versionCode 2) — built by GitHub Actions (Android Build #6, 18 Dec 2026). Debug APK, 11,814,867 bytes, SHA-256 `719394eb6d5cf62a91be27633dd875718150b0dcdf006d191e533ba204443912`. Requires Android 8.0+ (minSdk 26).
+> Fixed in 1.0.1: top navigation tabs now scroll horizontally (in v1.0 some tabs were cut off on narrow phones); File Hash coroutine scope fix; Log Analyzer now validates IPv4 octets (0–255). See [RELEASE-NOTES.md](RELEASE-NOTES.md).
+> Note: install/launch on a physical phone has not been tested by Muse. v1.0 was installed on the owner's phone; the top-nav issue above was reported from that install.
 
 Kotlin + Jetpack Compose starter project. Built for phone-only editing/building with Code on the Go (CoGo).
 
